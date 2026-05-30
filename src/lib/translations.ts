@@ -3,7 +3,7 @@ import { Language } from '@/store/useAppStore';
 type TranslationKey = keyof typeof translations.badini;
 
 const translations = {
-  Badini: {
+  badini: {
     // Navbar
     appName: '7S SQUAD PSYAR',
     login: 'خۆتۆمارکرن',
