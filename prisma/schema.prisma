@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  nameKu    String?    @default("")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  questions Question[]
+}
+
+model Question {
+  id           String   @id @default(cuid())
+  text         String
+  textKu       String?  @default("")
+  optionA      String
+  optionAKu    String?  @default("")
+  optionB      String
+  optionBKu    String?  @default("")
+  optionC      String
+  optionCKu    String?  @default("")
+  optionD      String
+  optionDKu    String?  @default("")
+  correctAnswer String  @default("A")
+  categoryId   String
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Player {
+  id             String   @id @default(cuid())
+  name           String   @unique
+  password       String   @default("")
+  avatarUrl      String?  @default("")
+  avatarType     String?  @default("default")
+  totalScore     Int      @default(0)
+  correctAnswers Int      @default(0)
+  totalAnswers   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model GameSession {
+  id              String   @id @default(cuid())
+  playerId        String
+  categoryId      String
+  answeredQuestionIds String @default("")
+  score           Int      @default(0)
+  correctCount    Int      @default(0)
+  questionCount   Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
